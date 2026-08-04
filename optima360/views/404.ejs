@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include('partials/head') %>
+<body>
+  <%- include('partials/header') %>
+
+  <main>
+    <section class="not-found">
+      <div class="container not-found__inner">
+        <span class="not-found__code">404</span>
+        <h1>No encontramos esta página</h1>
+        <p>
+          La ruta <code><%= requestedPath %></code> no existe o fue movida. Si llegaste
+          aquí desde un enlace guardado, es posible que el servicio haya cambiado de
+          nombre.
+        </p>
+        <div class="not-found__actions">
+          <a href="/" class="btn btn--primary">Volver al inicio</a>
+          <a href="/#servicios" class="btn btn--ghost">Ver todos los servicios</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+
+  <script src="/js/script.js"></script>
+</body>
+</html>

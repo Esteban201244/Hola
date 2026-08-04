@@ -1,22 +1,19 @@
 ## Development
 
-When starting the dev server, use background mode:
+Start the dev server with nodemon (auto-reload on file changes):
 
 ```
-astro dev --background
+npm run dev
 ```
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+To test with full Netlify emulation (functions + redirects), use `netlify dev`.
 
-## Documentation
+## Architecture
 
-Full documentation: https://docs.astro.build
+Express + EJS, organized as MVC:
 
-Consult these guides before working on related tasks:
-
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+- `models/` — static data modules (services, FAQ, contact info)
+- `views/` — EJS templates, `views/service.ejs` is the single dynamic template for all services
+- `controllers/` — bridges models and views
+- `routes/web.routes.js` — endpoint definitions
+- `netlify/functions/server.js` — wraps the Express app with `serverless-http` for deployment

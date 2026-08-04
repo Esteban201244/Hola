@@ -1,46 +1,46 @@
-# Astro Starter Kit: Basics
+# Optima 360
 
-```sh
-npm create astro@latest -- --template basics
-```
+Sitio web de la consultora Optima 360, construido con Node.js, Express y EJS
+sobre una arquitectura Modelo-Vista-Controlador (MVC).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Estructura del proyecto
 
 ```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+optima360/
+├── server.js                  # Punto de entrada de Express
+├── models/                    # Datos centralizados (servicios, FAQ, contacto)
+├── views/                     # Plantillas EJS (home, servicio, 404, partials)
+├── controllers/                # Lógica que conecta modelos y vistas
+├── routes/                    # Definición de endpoints
+├── public/                    # CSS y JS estáticos
+└── netlify/functions/         # Adaptador serverless para desplegar en Netlify
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Desarrollo local
 
-## 🧞 Commands
+```sh
+npm install
+npm run dev      # nodemon server.js, recarga automática
+```
 
-All commands are run from the root of the project, from a terminal:
+El sitio queda disponible en `http://localhost:3000`.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+También puede probarse con la emulación completa de Netlify:
 
-## 👀 Want to learn more?
+```sh
+netlify dev
+```
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Rutas
+
+| Ruta                    | Descripción                                          |
+| ------------------------ | ----------------------------------------------------- |
+| `GET /`                  | Página principal (hero, nosotros, servicios, FAQ, contacto) |
+| `GET /servicios/:slug`   | Plantilla dinámica de un servicio específico          |
+| Cualquier otra ruta      | Página 404 personalizada                              |
+
+## Despliegue
+
+El sitio se despliega en Netlify: los archivos estáticos se sirven desde
+`public/`, y la aplicación Express completa corre como una única Netlify
+Function (`netlify/functions/server.js`) a través de `serverless-http`.

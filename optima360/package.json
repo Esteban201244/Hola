@@ -1,20 +1,22 @@
 {
   "name": "optima360",
-  "type": "module",
-  "version": "0.0.1",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio web de la consultora Optima 360, construido con arquitectura MVC sobre Express y EJS.",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=18"
   },
+  "main": "server.js",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro"
+    "start": "node server.js",
+    "dev": "nodemon server.js"
   },
   "dependencies": {
-    "astro": "^7.1.6"
+    "express": "^4.19.2",
+    "ejs": "^3.1.10",
+    "serverless-http": "^3.2.0"
   },
-  "allowScripts": {
-    "esbuild@0.28.1": true
+  "devDependencies": {
+    "nodemon": "^3.1.4"
   }
 }
