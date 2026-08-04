@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include('partials/head') %>
+<body>
+  <%- include('partials/header') %>
+
+  <main>
+    <!-- HERO DE SERVICIO -->
+    <section class="service-hero">
+      <div class="container service-hero__inner">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <a href="/">Inicio</a>
+          <span aria-hidden="true">/</span>
+          <a href="/#servicios">Servicios</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page"><%= service.shortTitle %></span>
+        </nav>
+
+        <div class="service-hero__icon"><%- service.icon %></div>
+        <h1><%= service.title %></h1>
+        <p class="service-hero__tagline"><%= service.tagline %></p>
+        <a href="/#contacto" class="btn btn--primary">Agendar diagnóstico</a>
+      </div>
+    </section>
+
+    <!-- INTRODUCCIÓN -->
+    <section class="service-intro">
+      <div class="container service-intro__inner">
+        <% service.intro.forEach(function(paragraph) { %>
+        <p><%= paragraph %></p>
+        <% }) %>
+      </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section class="service-benefits">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Por qué funciona</p>
+          <h2>Lo que este servicio cambia en la operación</h2>
+        </div>
+        <div class="service-benefits__grid">
+          <% service.benefits.forEach(function(benefit, index) { %>
+          <div class="benefit-card">
+            <span class="benefit-card__index"><%= String(index + 1).padStart(2, '0') %></span>
+            <h3><%= benefit.title %></h3>
+            <p><%= benefit.description %></p>
+          </div>
+          <% }) %>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESO (stepper interactivo) -->
+    <section class="service-process">
+      <div class="container">
+        <div class="section-heading section-heading--light">
+          <p class="eyebrow">Cómo trabajamos</p>
+          <h2>El proceso paso a paso</h2>
+        </div>
+
+        <div class="stepper" data-stepper>
+          <div class="stepper__nav" data-stepper-nav>
+            <% service.process.forEach(function(step, index) { %>
+            <button
+              type="button"
+              class="stepper__nav-item<%= index === 0 ? ' is-active' : '' %>"
+              data-stepper-trigger
+              data-step-index="<%= index %>"
+              aria-label="Ir al paso <%= index + 1 %>"
+            >
+              <span class="stepper__nav-number"><%= index + 1 %></span>
+              <span class="stepper__nav-title"><%= step.title %></span>
+            </button>
+            <% }) %>
+          </div>
+
+          <div class="stepper__panels">
+            <% service.process.forEach(function(step, index) { %>
+            <div
+              class="stepper__panel<%= index === 0 ? ' is-active' : '' %>"
+              data-stepper-panel
+              data-step-index="<%= index %>"
+            >
+              <span class="stepper__panel-number"><%= String(index + 1).padStart(2, '0') %></span>
+              <h3><%= step.title %></h3>
+              <p><%= step.description %></p>
+            </div>
+            <% }) %>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OTROS SERVICIOS -->
+    <section class="related-services">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Explora más</p>
+          <h2>Otros frentes de intervención</h2>
+        </div>
+        <div class="related-services__grid">
+          <% otherServices.slice(0, 3).forEach(function(item) { %>
+          <a href="/servicios/<%= item.slug %>" class="service-card service-card--compact">
+            <span class="service-card__icon"><%- item.icon %></span>
+            <h3><%= item.shortTitle %></h3>
+            <span class="service-card__link">Ver servicio →</span>
+          </a>
+          <% }) %>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contact" id="contacto">
+      <div class="container contact__inner">
+        <div class="section-heading section-heading--light">
+          <p class="eyebrow">Hablemos</p>
+          <h2>Agenda un primer diagnóstico sin costo</h2>
+          <p class="section-heading__lead">
+            Una sesión de 45 minutos con un consultor senior para evaluar cómo aplica
+            <%= service.shortTitle.toLowerCase() %> a tu organización.
+          </p>
+        </div>
+
+        <div class="contact__grid">
+          <a class="contact-card" href="tel:<%= contact.phone.replace(/\s+/g, '') %>">
+            <span class="contact-card__label">Teléfono</span>
+            <strong><%= contact.phone %></strong>
+          </a>
+          <a class="contact-card" href="https://wa.me/<%= contact.whatsapp.replace(/[^\d]/g, '') %>" target="_blank" rel="noopener noreferrer">
+            <span class="contact-card__label">WhatsApp</span>
+            <strong><%= contact.whatsapp %></strong>
+          </a>
+          <a class="contact-card" href="mailto:<%= contact.email %>">
+            <span class="contact-card__label">Correo</span>
+            <strong><%= contact.email %></strong>
+          </a>
+          <div class="contact-card contact-card--static">
+            <span class="contact-card__label">Ubicación</span>
+            <strong><%= contact.address %></strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+
+  <script src="/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <span class="brand__mark">O360</span>
+      <p>
+        Consultoría en estrategia, cultura y operación para organizaciones que necesitan
+        resultados medibles, no solo recomendaciones.
+      </p>
+      <ul class="social-list">
+        <% contact.social.forEach(function(item) { %>
+        <li><a href="<%= item.url %>" target="_blank" rel="noopener noreferrer"><%= item.name %></a></li>
+        <% }) %>
+      </ul>
+    </div>
+
+    <div class="site-footer__col">
+      <h3>Navegación</h3>
+      <ul>
+        <li><a href="/#nosotros">Nosotros</a></li>
+        <li><a href="/#servicios">Servicios</a></li>
+        <li><a href="/#faq">Preguntas frecuentes</a></li>
+        <li><a href="/#contacto">Contacto</a></li>
+      </ul>
+    </div>
+
+    <div class="site-footer__col">
+      <h3>Contacto</h3>
+      <ul>
+        <li><a href="tel:<%= contact.phone.replace(/\s+/g, '') %>"><%= contact.phone %></a></li>
+        <li><a href="mailto:<%= contact.email %>"><%= contact.email %></a></li>
+        <li><%= contact.address %></li>
+        <li><%= contact.hours %></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container site-footer__legal">
+    <p>&copy; <%= new Date().getFullYear() %> Optima 360. Todos los derechos reservados.</p>
+  </div>
+</footer>

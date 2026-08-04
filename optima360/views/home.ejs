@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include('partials/head') %>
+<body>
+  <%- include('partials/header') %>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="eyebrow">Consultoría en estrategia, cultura y operación</p>
+          <h1>Diagnósticos claros. Decisiones ejecutables. Resultados que se miden.</h1>
+          <p class="hero__lead">
+            Optima 360 acompaña a organizaciones colombianas y latinoamericanas a cerrar la
+            brecha entre la estrategia que se presenta en la junta directiva y lo que
+            realmente ocurre en la operación diaria.
+          </p>
+          <div class="hero__actions">
+            <a href="#contacto" class="btn btn--primary">Agendar un diagnóstico</a>
+            <a href="#servicios" class="btn btn--ghost">Ver servicios</a>
+          </div>
+          <dl class="hero__stats">
+            <div>
+              <dt>14</dt>
+              <dd>años operando en la región</dd>
+            </div>
+            <div>
+              <dt>63</dt>
+              <dd>organizaciones acompañadas</dd>
+            </div>
+            <div>
+              <dt>9</dt>
+              <dd>sectores económicos distintos</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="hero__panel" aria-hidden="true">
+          <div class="hero__panel-card hero__panel-card--one">
+            <span class="hero__panel-label">Costo de no calidad</span>
+            <strong>-38.6%</strong>
+          </div>
+          <div class="hero__panel-card hero__panel-card--two">
+            <span class="hero__panel-label">Tiempo de ciclo</span>
+            <strong>12 → 4 días</strong>
+          </div>
+          <div class="hero__panel-card hero__panel-card--three">
+            <span class="hero__panel-label">Adopción cultural</span>
+            <strong>+52 pts</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section class="about" id="nosotros">
+      <div class="container about__inner">
+        <div class="about__text">
+          <p class="eyebrow">Quiénes somos</p>
+          <h2>Una consultora que se queda hasta ver el número moverse</h2>
+          <p>
+            Optima 360 nació en 2012 a partir de un diagnóstico incómodo: la mayoría de
+            recomendaciones de consultoría terminaban archivadas porque nadie se quedaba a
+            acompañar la implementación. Desde entonces, cada propuesta que firmamos incluye
+            una línea base cuantitativa y un periodo de acompañamiento en piso, no solo un
+            informe final.
+          </p>
+          <p>
+            El equipo combina consultores senior con experiencia gerencial directa —no solo
+            de consultoría— en manufactura, servicios financieros, salud y sector público, lo
+            que evita recomendaciones que suenan bien en una presentación pero son
+            inviables en la operación real.
+          </p>
+          <ul class="about__pillars">
+            <li>
+              <strong>Rigor cuantitativo.</strong> Toda intervención parte de una línea base
+              medible y se cierra con la misma métrica.
+            </li>
+            <li>
+              <strong>Acompañamiento en piso.</strong> Los consultores pasan tiempo con los
+              equipos operativos, no solo con la gerencia.
+            </li>
+            <li>
+              <strong>Alcance a la medida.</strong> El mismo marco se ajusta a una pyme de 40
+              personas o a una operación de más de 3.000.
+            </li>
+          </ul>
+        </div>
+
+        <div class="testimonial-carousel" data-carousel>
+          <div class="testimonial-carousel__track" data-carousel-track>
+            <blockquote class="testimonial-carousel__slide" data-carousel-slide>
+              <p>
+                “El diagnóstico de estructuración nos mostró siete niveles de aprobación
+                donde solo necesitábamos tres. En cuatro meses redujimos el tiempo de
+                respuesta a clientes corporativos de once a cinco días.”
+              </p>
+              <footer>
+                <strong>Marcela Uribe Cárdenas</strong>
+                <span>Vicepresidenta de Operaciones, sector asegurador</span>
+              </footer>
+            </blockquote>
+            <blockquote class="testimonial-carousel__slide" data-carousel-slide>
+              <p>
+                “Veníamos de dos intentos fallidos de cambio cultural con otras firmas. La
+                diferencia acá fue que midieron comportamientos, no clima laboral. Hoy
+                tenemos evidencia real de que el liderazgo cambió.”
+              </p>
+              <footer>
+                <strong>Andrés Felipe Moncada</strong>
+                <span>Gerente General, grupo industrial</span>
+              </footer>
+            </blockquote>
+            <blockquote class="testimonial-carousel__slide" data-carousel-slide>
+              <p>
+                “Redujimos el costo de no calidad en 38.6% en el primer año, con una
+                metodología que el equipo de planta entendió y adoptó sin resistencia.”
+              </p>
+              <footer>
+                <strong>Diana Patricia Reyes</strong>
+                <span>Directora de Calidad, sector farmacéutico</span>
+              </footer>
+            </blockquote>
+          </div>
+
+          <div class="testimonial-carousel__controls">
+            <button type="button" class="carousel-btn" data-carousel-prev aria-label="Testimonio anterior">‹</button>
+            <div class="testimonial-carousel__dots" data-carousel-dots></div>
+            <button type="button" class="carousel-btn" data-carousel-next aria-label="Testimonio siguiente">›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="services" id="servicios">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Qué hacemos</p>
+          <h2>Nueve frentes de intervención, un mismo estándar de rigor</h2>
+          <p class="section-heading__lead">
+            Cada servicio se activa de forma independiente o combinada, según el diagnóstico
+            inicial de la organización.
+          </p>
+        </div>
+
+        <div class="services__grid">
+          <% services.forEach(function(service) { %>
+          <a href="/servicios/<%= service.slug %>" class="service-card">
+            <span class="service-card__icon"><%- service.icon %></span>
+            <h3><%= service.shortTitle %></h3>
+            <p><%= service.summary %></p>
+            <span class="service-card__link">Ver servicio →</span>
+          </a>
+          <% }) %>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+      <div class="container faq__inner">
+        <div class="section-heading section-heading--faq">
+          <p class="eyebrow">Antes de escribirnos</p>
+          <h2>Preguntas frecuentes</h2>
+        </div>
+
+        <div class="accordion" data-accordion>
+          <% faqs.forEach(function(item, index) { %>
+          <div class="accordion__item" data-accordion-item>
+            <button
+              type="button"
+              class="accordion__trigger"
+              id="faq-trigger-<%= index %>"
+              aria-expanded="false"
+              aria-controls="faq-panel-<%= index %>"
+              data-accordion-trigger
+            >
+              <span><%= item.question %></span>
+              <span class="accordion__icon" aria-hidden="true"></span>
+            </button>
+            <div
+              class="accordion__panel"
+              id="faq-panel-<%= index %>"
+              role="region"
+              aria-labelledby="faq-trigger-<%= index %>"
+              data-accordion-panel
+            >
+              <p><%= item.answer %></p>
+            </div>
+          </div>
+          <% }) %>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contact" id="contacto">
+      <div class="container contact__inner">
+        <div class="section-heading section-heading--light">
+          <p class="eyebrow">Hablemos</p>
+          <h2>Agenda un primer diagnóstico sin costo</h2>
+          <p class="section-heading__lead">
+            Una sesión de 45 minutos con un consultor senior para identificar el frente de
+            mayor impacto para tu organización.
+          </p>
+        </div>
+
+        <div class="contact__grid">
+          <a class="contact-card" href="tel:<%= contact.phone.replace(/\s+/g, '') %>">
+            <span class="contact-card__label">Teléfono</span>
+            <strong><%= contact.phone %></strong>
+          </a>
+          <a class="contact-card" href="https://wa.me/<%= contact.whatsapp.replace(/[^\d]/g, '') %>" target="_blank" rel="noopener noreferrer">
+            <span class="contact-card__label">WhatsApp</span>
+            <strong><%= contact.whatsapp %></strong>
+          </a>
+          <a class="contact-card" href="mailto:<%= contact.email %>">
+            <span class="contact-card__label">Correo</span>
+            <strong><%= contact.email %></strong>
+          </a>
+          <div class="contact-card contact-card--static">
+            <span class="contact-card__label">Ubicación</span>
+            <strong><%= contact.address %></strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+
+  <script src="/js/script.js"></script>
+</body>
+</html>
